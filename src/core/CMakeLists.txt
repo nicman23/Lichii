@@ -235,6 +235,7 @@ add_library(core STATIC
     frontend/framebuffer_layout.cpp
     frontend/framebuffer_layout.h
     frontend/graphics_context.h
+    frontend/shared_frames.h
     hle/api_version.h
     hle/ipc.h
     hle/kernel/board/nintendo/nx/k_memory_layout.cpp
@@ -1385,7 +1386,7 @@ else()
 endif()
 
 set(NOTO_SANS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/file_sys/system_archive/data")
-if (ANDROID)
+if (ANDROID OR LICHII_LIBRETRO)
     foreach (script JP SC TC KR)
         string(TOLOWER "noto_sans_${script}" font)
         set(font_source "${CMAKE_CURRENT_BINARY_DIR}/${font}.cpp")

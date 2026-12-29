@@ -40,5 +40,9 @@ std::vector<std::string> GetDeviceListForSink(Settings::AudioEngine sink_id, boo
  */
 std::unique_ptr<Sink> CreateSinkFromID(Settings::AudioEngine sink_id, std::string_view device_id);
 
+/// Makes CreateSinkFromID return this frontend's own sinks, whatever engine the settings name.
+/// Set it before the core is initialized; nullptr restores the built-in sinks.
+void SetFrontendSinkFactory(std::unique_ptr<Sink> (*factory)());
+
 } // namespace Sink
 } // namespace AudioCore

@@ -12,6 +12,7 @@
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <memory>
 #include <mutex>
 #include <vector>
 #include <boost/container/deque.hpp>
@@ -31,6 +32,7 @@ class EmuWindow;
 namespace Vulkan {
 
 class Device;
+class FrameExporter;
 class Scheduler;
 class Swapchain;
 
@@ -195,6 +197,7 @@ private:
     Scheduler& scheduler;
     Swapchain& swapchain;
     vk::SurfaceKHR& surface;
+    std::unique_ptr<FrameExporter> exporter; ///< Replaces the swapchain when set
     vk::CommandPool cmdpool;
     std::vector<Frame> frames;
     boost::container::deque<Frame*> present_queue;

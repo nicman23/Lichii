@@ -77,18 +77,17 @@ private:
     std::jthread consumer;
 };
 
-/**
- * A sink for when no audio out is wanted: output streams are played in real time into nothing.
- */
-class NullSink final : public Sink {
+/// A sink without a device, which only keeps its streams.
+template <typename StreamImpl>
+class BasicSink final : public Sink {
 public:
-    explicit NullSink(std::string_view) {}
-    ~NullSink() override = default;
+    explicit BasicSink(std::string_view) {}
+    ~BasicSink() override = default;
 
     SinkStream* AcquireSinkStream(Core::System& system, u32 system_channels_, const std::string&,
                                   StreamType type) override {
         SinkStreamPtr& stream =
-            sink_streams.emplace_back(std::make_unique<NullSinkStreamImpl>(system, type));
+            sink_streams.emplace_back(std::make_unique<StreamImpl>(system, type));
         stream->SetSystemChannels(system_channels_);
         stream->SetDeviceVolume(device_volume);
         return stream.get();
@@ -109,10 +108,19 @@ public:
             stream->SetDeviceVolume(volume);
         }
     }
-    void SetSystemVolume(f32 volume) override {}
+    void SetSystemVolume(f32 volume) override {
+        for (auto& stream : sink_streams) {
+            stream->SetSystemVolume(volume);
+        }
+    }
 
 private:
     std::vector<SinkStreamPtr> sink_streams{};
 };
+
+/**
+ * A sink for when no audio out is wanted: output streams are played in real time into nothing.
+ */
+using NullSink = BasicSink<NullSinkStreamImpl>;
 
 } // namespace AudioCore::Sink

@@ -86,6 +86,8 @@ void Proc(T& result, const DeviceDispatch& dld, const char* proc_name, VkDevice 
     result = reinterpret_cast<T>(dld.vkGetDeviceProcAddr(device, proc_name));
 }
 
+} // Anonymous namespace
+
 void Load(VkDevice device, DeviceDispatch& dld) noexcept {
 #define X(name) Proc(dld.name, dld, #name, device)
     X(vkAcquireNextImageKHR);
@@ -313,6 +315,8 @@ void Load(VkDevice device, DeviceDispatch& dld) noexcept {
     }
 #undef X
 }
+
+namespace {
 
 template <typename T>
 void SetObjectName(const DeviceDispatch* dld, VkDevice device, T handle, VkObjectType type,

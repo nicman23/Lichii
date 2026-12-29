@@ -74,6 +74,7 @@ These options control executables and build flavors.
 - `LICHII_ROOM_STANDALONE` (ON) Compile a separate executable for room functionality
 - `LICHII_STATIC_ROOM` (OFF) Compile the room executable *only* as a static, portable executable
   - This is only usable on Alpine Linux.
+- `LICHII_LIBRETRO` (OFF) Compile the [libretro core](build/Libretro.md) for RetroArch (Linux only)
 
 ### Desktop
 

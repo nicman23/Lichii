@@ -407,6 +407,10 @@ if (LICHII_CMD)
     lichii_add_version_info(lichii-cmd "Lichii command line" eden-cli.exe)
 endif()
 
+if (LICHII_LIBRETRO)
+    add_subdirectory(lichii_libretro)
+endif()
+
 if (ENABLE_QT)
     add_subdirectory(qt_common)
     add_subdirectory(lichii)

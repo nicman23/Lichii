@@ -186,6 +186,11 @@
         "repo": "libarchive/libarchive",
         "version": "v3.8.11"
     },
+    "libretro-common": {
+        "hash": "fb8a23d570cf4479165320091f295fb7bf3bbaea5752d70d4e9b7ed801087e13501fc3e9327cbc9d1fec62a04f54e11e5d50b555f5878678e1e7884fd379a620",
+        "repo": "libretro/libretro-common",
+        "version": "0dba3604873f41c37cd166dfb700a335743cc343"
+    },
     "libusb": {
         "find_args": "MODULE",
         "hash": "98c5f7940ff06b25c9aa65aa98e23de4c79a4c1067595f4c73cc145af23a1c286639e1ba11185cd91bab702081f307b973f08a4c9746576dc8d01b3620a3aeb5",

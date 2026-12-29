@@ -338,6 +338,12 @@ cmake_dependent_option(LICHII_ROOM_STANDALONE "Enable standalone room executable
 
 cmake_dependent_option(LICHII_CMD "Compile the eden-cli executable" ON "NOT ANDROID" OFF)
 
+cmake_dependent_option(LICHII_LIBRETRO "Compile the libretro core" OFF "LINUX" OFF)
+if (LICHII_LIBRETRO)
+    # Every static library ends up in the core's shared object
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+endif()
+
 cmake_dependent_option(LICHII_CRASH_DUMPS "Compile crash dump (Minidump) support" OFF "WIN32 OR LINUX" OFF)
 
 option(LICHII_DOWNLOAD_TIME_ZONE_DATA "Always download time zone binaries" ON)

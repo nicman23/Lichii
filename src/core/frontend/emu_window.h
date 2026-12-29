@@ -15,6 +15,7 @@
 namespace Core::Frontend {
 
 class GraphicsContext;
+class SharedFrames;
 
 /// @brief Information for the Graphics Backends signifying what type of screen pointer is in
 /// WindowInformation
@@ -110,6 +111,12 @@ public:
         return window_info;
     }
 
+    /// Where the renderer puts finished frames for a frontend that shows them on its own Vulkan
+    /// device, or null to present them to the window.
+    const std::shared_ptr<SharedFrames>& GetSharedFrames() const {
+        return shared_frames;
+    }
+
     /**
      * Gets the framebuffer layout (width, height, and screen regions)
      * @note This method is thread-safe
@@ -173,6 +180,7 @@ protected:
     std::pair<u32, u32> ClipToTouchScreen(u32 new_x, u32 new_y) const;
 
     WindowSystemInfo window_info;
+    std::shared_ptr<SharedFrames> shared_frames;
 
 private:
     /**

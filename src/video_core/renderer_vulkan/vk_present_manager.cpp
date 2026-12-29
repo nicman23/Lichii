@@ -26,6 +26,7 @@
 #ifdef HAS_LSFG
 #include "video_core/renderer_vulkan/present/lsfg_common.h"
 #endif
+#include "video_core/renderer_vulkan/vk_frame_exporter.h"
 #include "video_core/renderer_vulkan/vk_present_manager.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_swapchain.h"
@@ -179,6 +180,18 @@ PresentManager::PresentManager(const vk::Instance& instance_,
                          Settings::values.frame_gen.GetValue()}
     , present_wait{device.IsPresentWaitEnabled()}
 {
+    if (const auto& shared_frames = render_window.GetSharedFrames()) {
+        const auto& layout = render_window.GetFramebufferLayout();
+        try {
+            exporter = std::make_unique<FrameExporter>(device, scheduler, shared_frames,
+                                                       layout.width, layout.height);
+            // Exporting waits for the GPU.
+            use_present_thread = true;
+        } catch (const vk::Exception& exception) {
+            LOG_WARNING(Render_Vulkan, "Cannot share frames with the frontend: {}",
+                        exception.what());
+        }
+    }
     // No frame starter of an earlier boot is left for this presenter.
     VideoCore::HostVsync::Reset();
     SetImageCount();
@@ -645,6 +658,14 @@ void PresentManager::DiscardFrame(Frame* frame) {
 }
 
 void PresentManager::CopyToSwapchain(Frame* frame) {
+    if (exporter) {
+        const auto& shared = *render_window.GetSharedFrames();
+        if (!exporter->Export(
+                *frame, MakeImageBlit(frame->width, frame->height, shared.width, shared.height))) {
+            DiscardFrame(frame);
+        }
+        return;
+    }
 #ifdef EGLANTINE_STREAMLINE
     SCOPE_EXIT {
         if (frame->frame_gen) {

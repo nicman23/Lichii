@@ -131,7 +131,9 @@ public:
         eden_path_cache = eden_path / CACHE_DIR;
         eden_path_config = eden_path / CONFIG_DIR;
 #else
-        eden_path = GetCurrentDir() / PORTABLE_DIR;
+        if (eden_path.empty()) {
+            eden_path = GetCurrentDir() / PORTABLE_DIR;
+        }
         portable = IsDir(eden_path);
         if (!Exists(eden_path) || !IsDir(eden_path)) {
             eden_path = GetDataDirectory("XDG_DATA_HOME") / EDEN_DIR;

@@ -137,7 +137,16 @@ std::vector<std::string> GetDeviceListForSink(Settings::AudioEngine sink_id, boo
     return GetOutputSinkDetails(sink_id).list_devices(capture);
 }
 
+static std::unique_ptr<Sink> (*frontend_sink_factory)() = nullptr;
+
+void SetFrontendSinkFactory(std::unique_ptr<Sink> (*factory)()) {
+    frontend_sink_factory = factory;
+}
+
 std::unique_ptr<Sink> CreateSinkFromID(Settings::AudioEngine sink_id, std::string_view device_id) {
+    if (frontend_sink_factory != nullptr) {
+        return frontend_sink_factory();
+    }
     return GetOutputSinkDetails(sink_id).factory(device_id);
 }
 
